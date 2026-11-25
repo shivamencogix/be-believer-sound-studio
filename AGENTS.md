@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Editable site content (contacts, socials, episodes, guests, services) lives in src/content/site.ts so the client can update it without touching pages.
