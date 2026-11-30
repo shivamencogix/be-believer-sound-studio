@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CtaBand, SocialLinks } from "@/components/site/Layout";
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { img, stats, careerBrands } from "@/content/site";
+import hostPhoto from "@/assets/himanshu-mavi.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -39,12 +40,15 @@ function About() {
       <section className="bg-charcoal px-6 py-24 text-cream">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
           <Reveal className="relative">
-            <img src={img("1516280440614-37939bbacd81", 1000)} alt="Host portrait placeholder — replace with a photo of Himanshu Mavi" loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover" />
+            <img src={hostPhoto.url} alt="Himanshu Mavi, host of Be Believer Podcast" loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top" />
             <span className="absolute left-4 top-4 rounded-full bg-lime px-4 py-1 text-xs font-extrabold uppercase text-charcoal">The host</span>
           </Reveal>
           <Reveal delay={120}>
             <h2 className="font-display text-7xl uppercase leading-[0.85] md:text-8xl">Himanshu <span className="text-gold">Mavi</span></h2>
-            <p className="mt-6 text-lg text-cream/80">Host & Creator of Be Believer Podcast, Himanshu brings 13+ years of experience in digital marketing, content strategy and audience growth. His professional journey spans some of India's most recognised media brands, where he learned how stories reach — and hold — millions.</p>
+            <p className="mt-4 text-sm font-extrabold uppercase tracking-[0.2em] text-lime">Entrepreneur | Media Professional | Podcast Host</p>
+            <p className="mt-6 text-lg text-cream/80">Himanshu Mavi is a media entrepreneur and podcast host passionate about storytelling, digital media, and building meaningful connections. Through Be Believer Podcast, he brings inspiring people, entrepreneurs, and industry experts together to share their journeys, ideas, and experiences with the world.</p>
+            <p className="mt-4 text-lg text-cream/80">His vision is to turn conversations into opportunities, stories into inspiration, and personal experiences into lasting impact.</p>
+            <p className="mt-6 font-serif text-2xl italic text-gold">Turning stories into influence. Creating conversations that matter.</p>
             <div className="mt-8 grid grid-cols-2 gap-3">
               {careerBrands.map((b) => <div key={b} className="rounded-2xl border border-cream/15 p-4 font-display text-xl uppercase transition hover:border-gold hover:text-gold">{b}</div>)}
             </div>

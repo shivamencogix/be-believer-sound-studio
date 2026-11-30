@@ -3,7 +3,8 @@ import { ArrowUpRight, Mic, Video, Sparkles, Users, Radio, Clapperboard } from "
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/Layout";
 import { EpisodeCard } from "@/components/site/Cards";
-import { heroImg, stats, episodes, services, guests, collaborations, careerBrands, img } from "@/content/site";
+import { heroImg, stats, episodes, services, guests, collaborations, careerBrands } from "@/content/site";
+import hostPhoto from "@/assets/himanshu-mavi.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -73,7 +74,7 @@ function Home() {
       <section className="px-6 py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
           <Reveal className="relative">
-            <img src={img("1590602847861-f357a9332bbc", 1000)} alt="Microphone in the Be Believer studio" loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover" />
+            <img src={hostPhoto.url} alt="Himanshu Mavi, host of Be Believer Podcast" loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top" />
             <div className="absolute -bottom-6 -right-4 rotate-[-6deg] rounded-2xl bg-gold px-6 py-4 font-display text-2xl uppercase shadow-xl md:-right-8">13+ yrs in media</div>
           </Reveal>
           <Reveal delay={150}>
