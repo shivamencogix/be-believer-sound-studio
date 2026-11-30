@@ -6,6 +6,10 @@ import reel1 from "@/assets/reel-1.jpg.asset.json";
 import reel2 from "@/assets/reel-2.jpg.asset.json";
 import reel3 from "@/assets/reel-3.jpg.asset.json";
 import reel4 from "@/assets/reel-4.jpg.asset.json";
+import guestSachin from "@/assets/Business.png.asset.json";
+import guestVirender from "@/assets/Modern_The_Untold_Mystery_YouTube_Thumbnail.png.asset.json";
+import guestRahul from "@/assets/Screenshot_2026-07-19_at_21.01.40.png.asset.json";
+import guestJitendra from "@/assets/Serious_Man_in_Orange_Shirt.png.asset.json";
 
 export const contact = {
   phone: "[ADD PHONE NUMBER]",
@@ -49,10 +53,10 @@ export const reels = [
 ];
 
 export const guests = [
-  { name: "[Guest name]", role: "[Founder, Company]", photo: u("1507003211169-0a1dd7228f2d", 600) },
-  { name: "[Guest name]", role: "[CEO, Company]", photo: u("1560250097-0b93528c311a", 600) },
-  { name: "[Guest name]", role: "[Creator]", photo: u("1519085360753-af0119f7cbe7", 600) },
-  { name: "[Guest name]", role: "[Industry expert]", photo: u("1600880292203-757bb62b4baf", 600) },
+  { name: "Sachin Bhatt", role: "Traveller", photo: guestSachin.url },
+  { name: "Adv. Virender Verma", role: "Advocate", photo: guestVirender.url },
+  { name: "Rahul Rohatgi", role: "Real Estate Expert", photo: guestRahul.url },
+  { name: "Jitendra Sharma", role: "Founder, Jazz And Sizzle Jewellery", photo: guestJitendra.url },
 ];
 
 export const collaborations = ["[Brand 1]", "[Brand 2]", "[Brand 3]", "[Brand 4]", "[Brand 5]", "[Brand 6]"];
