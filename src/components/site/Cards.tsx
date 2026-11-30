@@ -14,7 +14,7 @@ export function EpisodeCard({ e, big = false }: { e: Episode; big?: boolean }) {
         <span className="absolute right-4 top-4 rounded-full bg-charcoal/80 px-3 py-1 text-xs font-bold text-cream">{e.duration}</span>
         <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
           <p className="text-xs font-bold uppercase tracking-widest text-gold">{e.guest}</p>
-          <h3 className="mt-1 font-display text-lg uppercase leading-snug text-justify hyphens-auto">{e.title}</h3>
+          <h3 className="mt-1 text-lg font-medium uppercase leading-snug text-justify hyphens-auto">{e.title}</h3>
         </div>
       </div>
     </a>
