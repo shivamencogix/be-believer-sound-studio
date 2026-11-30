@@ -7,7 +7,7 @@ export function EpisodeCard({ e, big = false }: { e: Episode; big?: boolean }) {
     <a href={href} target="_blank" rel="noreferrer" className="group block">
       <div className={`relative overflow-hidden rounded-3xl ${big ? "aspect-[16/10]" : "aspect-video"}`}>
         <img src={thumbFor(e)} alt={`${e.title} with ${e.guest}`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal from-45% via-charcoal/55 to-transparent" />
         <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lime text-charcoal transition group-hover:scale-125">
           <Play className="ml-1 h-7 w-7 fill-current" />
         </span>

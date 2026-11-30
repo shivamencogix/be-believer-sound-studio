@@ -27,12 +27,12 @@ export const heroImg = u("1598488035139-bdbb2231ce04", 2000);
 export type Episode = { title: string; guest: string; youtubeId?: string; url: string; thumb: string; duration: string };
 // Add a youtubeId to use the real YouTube thumbnail automatically.
 export const episodes: Episode[] = [
-  { title: "[Episode title]", guest: "[Guest name, Founder]", url: socials.youtube, thumb: u("1590602847861-f357a9332bbc"), duration: "48:12" },
-  { title: "[Episode title]", guest: "[Guest name, CEO]", url: socials.youtube, thumb: u("1589903308904-1010c2294adc"), duration: "36:40" },
-  { title: "[Episode title]", guest: "[Guest name, Creator]", url: socials.youtube, thumb: u("1593697909683-bccb1b9e68a4"), duration: "52:05" },
-  { title: "[Episode title]", guest: "[Guest name, Expert]", url: socials.youtube, thumb: u("1478737270239-2f02b77fc618"), duration: "41:18" },
-  { title: "[Episode title]", guest: "[Guest name, Leader]", url: socials.youtube, thumb: u("1581368135153-a506cf13b1e1"), duration: "29:57" },
-  { title: "[Episode title]", guest: "[Guest name, Entrepreneur]", url: socials.youtube, thumb: u("1516280440614-37939bbacd81"), duration: "44:30" },
+  { title: "Wildlife Podcast 2026: Man-Eater Tiger Stories in Hindi Jim Corbett | Wildlife Guide Interview", guest: "Wildlife Guide", youtubeId: "Y9TS397HhGI", url: "https://youtu.be/Y9TS397HhGI", thumb: u("1590602847861-f357a9332bbc"), duration: "55:17" },
+  { title: "VEG vs. NON VEG. | Who is STRONGER & will LIVE MORE? | Carnivore Diet in India Benefits ft. Dr. K", guest: "Dr. K", youtubeId: "AKhSP4em6CY", url: "https://youtu.be/AKhSP4em6CY", thumb: u("1589903308904-1010c2294adc"), duration: "36:40" },
+  { title: "Lawyer Podcast 2026: Jail, Bail & Court Ka सच | Police Arrest के बाद क्या है? | Adv. Virender Verma", guest: "Adv. Virender Verma", youtubeId: "Lv6IrdCozCs", url: "https://youtu.be/Lv6IrdCozCs", thumb: u("1593697909683-bccb1b9e68a4"), duration: "1:37:52" },
+  { title: "Noida Real Estate 2026: Plot vs. Flats | Property Frauds & Scams in India | Noida Masterplan 2041", guest: "Real Estate Expert", youtubeId: "Gj8Swkvanf8", url: "https://youtu.be/Gj8Swkvanf8", thumb: u("1478737270239-2f02b77fc618"), duration: "1:11:55" },
+  { title: "Celebrity Makeup Artist on Bridal Makeup Scams, Skin Mistakes & Industry Reality | ft. Dhvani Shah", guest: "Dhvani Shah", youtubeId: "GAfppz1FJD0", url: "https://youtu.be/GAfppz1FJD0", thumb: u("1581368135153-a506cf13b1e1"), duration: "1:07:16" },
+  { title: "How to Build a Business from Scratch in India | Real Entrepreneur Journey | Jitendra Sharma", guest: "Jitendra Sharma", youtubeId: "ejb2FFcLBp8", url: "https://youtu.be/ejb2FFcLBp8", thumb: u("1516280440614-37939bbacd81"), duration: "1:17:02" },
 ];
 export const thumbFor = (e: Episode) => (e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/hqdefault.jpg` : e.thumb);
 
