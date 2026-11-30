@@ -2,6 +2,11 @@
 const u = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
 export const img = u;
 
+import reel1 from "@/assets/reel-1.jpg.asset.json";
+import reel2 from "@/assets/reel-2.jpg.asset.json";
+import reel3 from "@/assets/reel-3.jpg.asset.json";
+import reel4 from "@/assets/reel-4.jpg.asset.json";
+
 export const contact = {
   phone: "[ADD PHONE NUMBER]",
   whatsapp: "", // digits only with country code, e.g. 919999999999
@@ -37,10 +42,10 @@ export const episodes: Episode[] = [
 export const thumbFor = (e: Episode) => (e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/hqdefault.jpg` : e.thumb);
 
 export const reels = [
-  { title: "[Reel caption]", url: socials.instagram, thumb: u("1611532736597-de2d4265fba3", 700) },
-  { title: "[Reel caption]", url: socials.instagram, thumb: u("1574717024653-61fd2cf4d44d", 700) },
-  { title: "[Reel caption]", url: socials.instagram, thumb: u("1559523161-0fc0d8b38a7a", 700) },
-  { title: "[Reel caption]", url: socials.instagram, thumb: u("1492691527719-9d1e07e534b4", 700) },
+  { title: "₹12,000 mahine ki salary… aur Police Station mein ₹500 ki demand!", url: "https://www.instagram.com/reel/Df7AAd1kVCo/", thumb: reel1.url },
+  { title: "Tiger vs Leopard vs Elephant vs Sloth Bear — kise sabse zyada dar lagega?", url: "https://www.instagram.com/reel/DfMvLQFAYkK/", thumb: reel2.url },
+  { title: "Company आपकी working conditions अचानक बदल सकती हैं?", url: "https://www.instagram.com/reel/DcbSCzQE2lM/", thumb: reel3.url },
+  { title: "Top 5 best luxury sectors of Noida!", url: "https://www.instagram.com/reel/DbLpFVGDjx-/", thumb: reel4.url },
 ];
 
 export const guests = [
