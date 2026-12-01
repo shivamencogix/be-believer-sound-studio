@@ -3,7 +3,8 @@ import { Play, Youtube, Instagram } from "lucide-react";
 import { PageHero, CtaBand } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
 import { EpisodeCard } from "@/components/site/Cards";
-import { img, episodes, reels, guests, behindScenes, socials } from "@/content/site";
+import { episodes, reels, guests, behindScenes, socials } from "@/content/site";
+import studioFade from "@/assets/studio-fade.jpeg.asset.json";
 
 export const Route = createFileRoute("/media")({
   head: () => ({
@@ -26,7 +27,7 @@ function Title({ a, b }: { a: string; b: string }) {
 function Media() {
   return (
     <>
-      <PageHero eyebrow="Media" title="Press play on" accent="big ideas." text="Episodes, reels and moments from the Be Believer studio." image={img("1478737270239-2f02b77fc618", 2000)} />
+      <PageHero eyebrow="Media" title="Press play on" accent="big ideas." text="Episodes, reels and moments from the Be Believer studio." image={studioFade.url} imageClass="opacity-80" />
       <section className="bg-charcoal px-6 py-24 text-cream">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">

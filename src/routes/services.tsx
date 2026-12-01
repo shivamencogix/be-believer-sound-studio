@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, ArrowUpRight } from "lucide-react";
 import { PageHero, CtaBand, whatsappHref } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
-import { img, services } from "@/content/site";
+import { services } from "@/content/site";
+import studioFade from "@/assets/studio-fade.jpeg.asset.json";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/services")({
 function Services() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Everything your" accent="story needs." text="From a single interview to a full content engine — produced in our studio or on location." image={img("1581368135153-a506cf13b1e1", 2000)} />
+      <PageHero eyebrow="Services" title="Everything your" accent="story needs." text="From a single interview to a full content engine — produced in our studio or on location." image={studioFade.url} imageClass="opacity-80" />
       <section className="px-6 py-24">
         <div className="mx-auto max-w-7xl space-y-20">
           {services.map((s, i) => (

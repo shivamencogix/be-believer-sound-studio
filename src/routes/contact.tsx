@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Mail, Phone, MapPin, MessageCircle, Clock, Send } from "lucide-react";
 import { PageHero, SocialLinks, whatsappHref } from "@/components/site/Layout";
 import { img, contact, services } from "@/content/site";
+import studioFade from "@/assets/studio-fade.jpeg.asset.json";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100),
@@ -60,7 +61,7 @@ function Contact() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title="Let's hit" accent="record." text="Tell us about your story, your brand or your idea. We'll get back with the next steps." image={img("1590650153855-d9e808231d41", 2000)} />
+      <PageHero eyebrow="Contact" title="Let's hit" accent="record." text="Tell us about your story, your brand or your idea. We'll get back with the next steps." image={studioFade.url} imageClass="opacity-80" />
       <section className="bg-forest px-6 pb-24 text-cream">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.4fr_1fr]">
           <form onSubmit={submit} noValidate className="rounded-[2.5rem] border border-cream/10 bg-charcoal/40 p-6 md:p-10">
