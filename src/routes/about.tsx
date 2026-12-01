@@ -3,6 +3,7 @@ import { PageHero, CtaBand, SocialLinks } from "@/components/site/Layout";
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { img, stats, careerBrands } from "@/content/site";
 import hostPhoto from "@/assets/himanshu-mavi-smiling.png.asset.json";
+import studioFade from "@/assets/studio-fade.jpeg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="Our story" title="Stories that" accent="make believers." text="A creative podcast studio and storytelling platform helping people and brands share meaningful stories." image={img("1589903308904-1010c2294adc", 2000)} />
+      <PageHero eyebrow="Our story" title="Stories that" accent="make believers." text="A creative podcast studio and storytelling platform helping people and brands share meaningful stories." image={studioFade.url} imageClass="opacity-80" />
 
       <section className="px-6 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">

@@ -121,10 +121,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   );
 }
 
-export function PageHero({ eyebrow, title, accent, text, image }: { eyebrow: string; title: string; accent: string; text: string; image: string }) {
+export function PageHero({ eyebrow, title, accent, text, image, imageClass = "opacity-25" }: { eyebrow: string; title: string; accent: string; text: string; image: string; imageClass?: string }) {
   return (
     <section className="relative overflow-hidden bg-forest pb-20 pt-40 text-cream">
-      <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+      <img src={image} alt="" className={`absolute inset-0 h-full w-full object-cover ${imageClass}`} />
       <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/70 to-transparent" />
       <div className="relative mx-auto max-w-7xl px-6">
         <p className="mb-4 inline-block rounded-full border border-lime/40 px-4 py-1 text-xs font-bold uppercase tracking-[0.2em] text-lime">{eyebrow}</p>
