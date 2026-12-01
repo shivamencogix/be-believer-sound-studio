@@ -3,15 +3,15 @@ import { Play, Youtube, Instagram } from "lucide-react";
 import { PageHero, CtaBand } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
 import { EpisodeCard } from "@/components/site/Cards";
-import { img, episodes, reels, guests, collaborations, behindScenes, socials } from "@/content/site";
+import { img, episodes, reels, guests, behindScenes, socials } from "@/content/site";
 
 export const Route = createFileRoute("/media")({
   head: () => ({
     meta: [
       { title: "Episodes, Reels & Studio Moments — Be Believer Podcast" },
-      { name: "description", content: "Watch featured Be Believer Podcast episodes, Instagram reels, guests, brand collaborations and behind-the-scenes studio moments." },
+      { name: "description", content: "Watch featured Be Believer Podcast episodes, Instagram reels, guests and behind-the-scenes studio moments." },
       { property: "og:title", content: "Episodes, Reels & Studio Moments — Be Believer Podcast" },
-      { property: "og:description", content: "Watch featured Be Believer Podcast episodes, Instagram reels, guests, brand collaborations and behind-the-scenes studio moments." },
+      { property: "og:description", content: "Watch featured Be Believer Podcast episodes, Instagram reels, guests and behind-the-scenes studio moments." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -68,10 +68,6 @@ function Media() {
                 <p className="mt-4 text-center font-bold">{g.name}</p><p className="text-center text-sm text-charcoal/60">{g.role}</p>
               </div>
             ))}
-          </div>
-          <h3 className="mt-20 font-display text-4xl uppercase">Brand collaborations</h3>
-          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-6">
-            {collaborations.map((b, i) => <div key={i} className="grid h-20 place-items-center rounded-2xl border border-dashed border-charcoal/25 font-display text-lg uppercase text-charcoal/50">{b}</div>)}
           </div>
         </div>
       </section>

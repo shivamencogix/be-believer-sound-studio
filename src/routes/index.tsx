@@ -3,7 +3,7 @@ import { ArrowUpRight, Mic, Video, Sparkles, Users, Radio, Clapperboard } from "
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/Layout";
 import { EpisodeCard } from "@/components/site/Cards";
-import { heroImg, stats, episodes, services, guests, collaborations, careerBrands } from "@/content/site";
+import { heroImg, stats, episodes, services, guests, careerBrands } from "@/content/site";
 import hostPhoto from "@/assets/himanshu-mavi-smiling.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -137,7 +137,7 @@ function Home() {
 
       <section className="px-6 py-24">
         <div className="mx-auto max-w-7xl">
-          <h2 className="font-display text-6xl uppercase leading-[0.9] md:text-7xl">Guests & <span className="font-serif normal-case italic text-forest-light">collaborations</span></h2>
+          <h2 className="font-display text-6xl uppercase leading-[0.9] md:text-7xl">Featured <span className="font-serif normal-case italic text-forest-light">guests</span></h2>
           <div className="mt-12 grid grid-cols-2 gap-5 md:grid-cols-4">
             {guests.map((g, i) => (
               <Reveal key={i} delay={i * 80} className={i % 2 ? "md:mt-12" : ""}>
@@ -147,9 +147,6 @@ function Home() {
                 <p className="mt-3 font-bold">{g.name}</p><p className="text-sm text-charcoal/60">{g.role}</p>
               </Reveal>
             ))}
-          </div>
-          <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-6">
-            {collaborations.map((b, i) => <div key={i} className="grid h-20 place-items-center rounded-2xl border border-dashed border-charcoal/25 font-display text-lg uppercase text-charcoal/50">{b}</div>)}
           </div>
         </div>
       </section>
