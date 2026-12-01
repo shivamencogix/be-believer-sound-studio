@@ -18,6 +18,8 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
+Set `VITE_WEB3FORMS_ACCESS_KEY` in your local environment and in the Lovable project Secrets for deployed contact-form submissions. Do not commit the access key.
+
 ```sh
 git clone <this-repository-url>
 cd <repository-name>

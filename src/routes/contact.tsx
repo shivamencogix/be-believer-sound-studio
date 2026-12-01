@@ -38,9 +38,10 @@ function Contact() {
   const { service } = Route.useSearch();
   const [form, setForm] = useState<Form>({ name: "", phone: "", email: "", service: service && options.includes(service) ? service : "", message: "" });
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const set = (k: keyof Form) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const r = contactSchema.safeParse(form);
     if (!r.success) {
@@ -50,11 +51,37 @@ function Contact() {
       return;
     }
     setErrors({});
+    const accessKey = import.meta.env["VITE_WEB3FORMS_ACCESS_KEY"];
+    if (!accessKey) {
+      toast.error("The contact form is not configured. Please contact us on WhatsApp.");
+      return;
+    }
+
     const d = r.data;
-    const text = `New enquiry — Be Believer Podcast\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nService: ${d.service}\nMessage: ${d.message}`;
-    window.open(whatsappHref(text), "_blank", "noopener");
-    toast.success("Thanks! Your enquiry is ready to send on WhatsApp.");
-    setForm({ name: "", phone: "", email: "", service: "", message: "" });
+    const formData = new FormData(e.currentTarget);
+    for (const [key, value] of Object.entries(d)) formData.set(key, value);
+    formData.set("access_key", accessKey);
+    formData.set("subject", `New enquiry — Be Believer Podcast (${d.service})`);
+    formData.set("from_name", d.name);
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json() as { success?: boolean; message?: string };
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || "Unable to send your enquiry. Please try again.");
+      }
+
+      toast.success("Thanks! Your enquiry has been sent.");
+      setForm({ name: "", phone: "", email: "", service: "", message: "" });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Unable to send your enquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const err = (k: keyof Form) => errors[k] && <p className="mt-1.5 text-sm text-gold">{errors[k]}</p>;
@@ -67,17 +94,17 @@ function Contact() {
           <form onSubmit={submit} noValidate className="rounded-[2.5rem] border border-cream/10 bg-charcoal/40 p-6 md:p-10">
             <h2 className="font-display text-4xl uppercase">Booking enquiry</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <div><label htmlFor="name" className="mb-2 block text-sm font-bold">Name</label><input id="name" className={field} value={form.name} onChange={set("name")} placeholder="Your full name" />{err("name")}</div>
-              <div><label htmlFor="phone" className="mb-2 block text-sm font-bold">Phone</label><input id="phone" type="tel" className={field} value={form.phone} onChange={set("phone")} placeholder="+91 ..." />{err("phone")}</div>
-              <div><label htmlFor="email" className="mb-2 block text-sm font-bold">Email</label><input id="email" type="email" className={field} value={form.email} onChange={set("email")} placeholder="you@company.com" />{err("email")}</div>
+              <div><label htmlFor="name" className="mb-2 block text-sm font-bold">Name</label><input id="name" name="name" className={field} value={form.name} onChange={set("name")} placeholder="Your full name" disabled={isSubmitting} />{err("name")}</div>
+              <div><label htmlFor="phone" className="mb-2 block text-sm font-bold">Phone</label><input id="phone" name="phone" type="tel" className={field} value={form.phone} onChange={set("phone")} placeholder="+91 ..." disabled={isSubmitting} />{err("phone")}</div>
+              <div><label htmlFor="email" className="mb-2 block text-sm font-bold">Email</label><input id="email" name="email" type="email" className={field} value={form.email} onChange={set("email")} placeholder="you@company.com" disabled={isSubmitting} />{err("email")}</div>
               <div><label htmlFor="service" className="mb-2 block text-sm font-bold">Service interested in</label>
-                <select id="service" className={field} value={form.service} onChange={set("service")}>
+                <select id="service" name="service" className={field} value={form.service} onChange={set("service")} disabled={isSubmitting}>
                   <option value="">Choose a service</option>
                   {options.map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>{err("service")}</div>
-              <div className="md:col-span-2"><label htmlFor="message" className="mb-2 block text-sm font-bold">Message</label><textarea id="message" rows={5} className={field} value={form.message} onChange={set("message")} placeholder="Tell us about your podcast idea, dates or goals" />{err("message")}</div>
+              <div className="md:col-span-2"><label htmlFor="message" className="mb-2 block text-sm font-bold">Message</label><textarea id="message" name="message" rows={5} className={field} value={form.message} onChange={set("message")} placeholder="Tell us about your podcast idea, dates or goals" disabled={isSubmitting} />{err("message")}</div>
             </div>
-            <button type="submit" className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 font-bold text-charcoal transition hover:bg-lime">Send enquiry <Send className="h-5 w-5" /></button>
+            <button type="submit" disabled={isSubmitting} className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 font-bold text-charcoal transition hover:bg-lime disabled:cursor-not-allowed disabled:opacity-60">{isSubmitting ? "Sending..." : "Send enquiry"} <Send className="h-5 w-5" /></button>
           </form>
 
           <div className="space-y-5">
