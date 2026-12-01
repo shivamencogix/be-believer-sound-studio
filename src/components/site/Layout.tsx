@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X, Youtube, Instagram, Facebook, Mail, Phone, MapPin, MessageCircle, Mic } from "lucide-react";
+import { Menu, X, Youtube, Instagram, Facebook, Mail, Phone, MapPin, MessageCircle, Mic, Music2, Linkedin } from "lucide-react";
 import { contact, socials } from "@/content/site";
 
 const nav = [
@@ -58,6 +58,8 @@ export function SocialLinks({ className = "" }: { className?: string }) {
     { href: socials.youtube, label: "YouTube", Icon: Youtube },
     { href: socials.instagram, label: "Instagram", Icon: Instagram },
     { href: socials.facebook, label: "Facebook", Icon: Facebook },
+    { href: socials.spotify, label: "Spotify", Icon: Music2 },
+    { href: socials.linkedin, label: "LinkedIn", Icon: Linkedin },
   ];
   return (
     <div className={`flex gap-3 ${className}`}>

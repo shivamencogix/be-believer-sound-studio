@@ -12,17 +12,19 @@ import guestRahul from "@/assets/Screenshot_2026-07-19_at_21.01.40.png.asset.jso
 import guestJitendra from "@/assets/Serious_Man_in_Orange_Shirt.png.asset.json";
 
 export const contact = {
-  phone: "[ADD PHONE NUMBER]",
-  whatsapp: "", // digits only with country code, e.g. 919999999999
-  email: "[ADD EMAIL ADDRESS]",
-  address: "[ADD STUDIO ADDRESS]",
+  phone: "+91 8796925778",
+  whatsapp: "918796925778", // digits only with country code, e.g. 919999999999
+  email: "contact@himanshumavi.com",
+  address: "BHEL Society, Sector 17, Noida 201301",
   hours: "[ADD STUDIO HOURS]",
 };
 
 export const socials = {
-  youtube: "https://www.youtube.com/",
-  instagram: "https://www.instagram.com/",
-  facebook: "https://www.facebook.com/",
+  youtube: "https://www.youtube.com/@BeBelieverPodcast/videos",
+  instagram: "https://www.instagram.com/bebelieverpodcast",
+  facebook: "https://www.facebook.com/BeBelieverPodcast",
+  spotify: "https://open.spotify.com/show/75L86newxHKDbrYtsPN1ws",
+  linkedin: "https://in.linkedin.com/in/himanshupradhan",
 };
 
 export const stats = [
