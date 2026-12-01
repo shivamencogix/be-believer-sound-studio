@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CtaBand, SocialLinks } from "@/components/site/Layout";
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { img, stats, careerBrands } from "@/content/site";
-import hostPhoto from "@/assets/himanshu-mavi.png.asset.json";
+import hostPhoto from "@/assets/himanshu-mavi-smiling.png.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({

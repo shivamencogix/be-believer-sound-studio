@@ -4,7 +4,7 @@ import { Reveal, CountUp } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/Layout";
 import { EpisodeCard } from "@/components/site/Cards";
 import { heroImg, stats, episodes, services, guests, collaborations, careerBrands } from "@/content/site";
-import hostPhoto from "@/assets/himanshu-mavi.png.asset.json";
+import hostPhoto from "@/assets/himanshu-mavi-smiling.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
