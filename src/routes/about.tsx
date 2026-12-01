@@ -4,6 +4,7 @@ import { Reveal, CountUp } from "@/components/site/Reveal";
 import { img, stats, careerBrands } from "@/content/site";
 import hostPhoto from "@/assets/himanshu-mavi-smiling.png.asset.json";
 import studioFade from "@/assets/studio-fade.jpeg.asset.json";
+import missionBg from "@/assets/studio-mission.jpeg.asset.json";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -77,8 +78,10 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-forest px-6 py-24 text-cream">
-        <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
+      <section className="relative overflow-hidden px-6 py-24 text-cream">
+        <img src={missionBg.url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/65 to-charcoal/40" />
+        <div className="relative mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
           <div className="md:col-span-1">
             <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-lime">Our mission</p>
             <h2 className="mt-4 font-display text-5xl uppercase leading-[0.9]">Helping people and brands share <span className="text-gold">meaningful stories.</span></h2>
