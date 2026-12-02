@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, CtaBand, SocialLinks } from "@/components/site/Layout";
 import { Reveal, CountUp } from "@/components/site/Reveal";
 import { img, stats, careerBrands } from "@/content/site";
-import hostPhoto from "@/assets/himanshu-mavi-smiling.png.asset.json";
-import studioFade from "@/assets/studio-fade.jpeg.asset.json";
-import missionBg from "@/assets/studio-mission.jpeg.asset.json";
+import hostPhoto from "@/assets/himanshu-mavi-smiling.png";
+import studioFade from "@/assets/studio-fade.jpeg";
+import missionBg from "@/assets/studio-mission.jpeg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="Our story" title="Stories that" accent="make believers." text="A creative podcast studio and storytelling platform helping people and brands share meaningful stories." image={studioFade.url} imageClass="opacity-80" />
+      <PageHero eyebrow="Our story" title="Stories that" accent="make believers." text="A creative podcast studio and storytelling platform helping people and brands share meaningful stories." image={studioFade} imageClass="opacity-80" />
 
       <section className="px-6 py-24">
         <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
@@ -42,7 +42,7 @@ function About() {
       <section className="bg-charcoal px-6 py-24 text-cream">
         <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1fr_1.2fr]">
           <Reveal className="relative">
-            <img src={hostPhoto.url} alt="Himanshu Mavi, host of Be Believer Podcast" loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top" />
+            <img src={hostPhoto} alt="Himanshu Mavi, host of Be Believer Podcast" loading="lazy" className="aspect-[4/5] w-full rounded-[2.5rem] object-cover object-top" />
             <span className="absolute left-4 top-4 rounded-full bg-lime px-4 py-1 text-xs font-extrabold uppercase text-charcoal">The host</span>
           </Reveal>
           <Reveal delay={120}>
@@ -79,7 +79,7 @@ function About() {
       </section>
 
       <section className="relative overflow-hidden px-6 py-24 text-cream">
-        <img src={missionBg.url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={missionBg} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/65 to-charcoal/40" />
         <div className="relative mx-auto grid max-w-7xl gap-6 md:grid-cols-3">
           <div className="md:col-span-1">

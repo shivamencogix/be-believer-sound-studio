@@ -2,14 +2,14 @@
 const u = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
 export const img = u;
 
-import reel1 from "@/assets/reel-1.jpg.asset.json";
-import reel2 from "@/assets/reel-2.jpg.asset.json";
-import reel3 from "@/assets/reel-3.jpg.asset.json";
-import reel4 from "@/assets/reel-4.jpg.asset.json";
-import guestSachin from "@/assets/Business.png.asset.json";
-import guestVirender from "@/assets/Modern_The_Untold_Mystery_YouTube_Thumbnail.png.asset.json";
-import guestRahul from "@/assets/Screenshot_2026-07-19_at_21.01.40.png.asset.json";
-import guestJitendra from "@/assets/Serious_Man_in_Orange_Shirt.png.asset.json";
+import reel1 from "@/assets/reel-1.jpg";
+import reel2 from "@/assets/reel-2.jpg";
+import reel3 from "@/assets/reel-3.jpg";
+import reel4 from "@/assets/reel-4.jpg";
+import guestSachin from "@/assets/Business.png";
+import guestVirender from "@/assets/Modern_The_Untold_Mystery_YouTube_Thumbnail.png";
+import guestRahul from "@/assets/Screenshot_2026-07-19_at_21.01.40.png";
+import guestJitendra from "@/assets/Serious_Man_in_Orange_Shirt.png";
 
 export const contact = {
   phone: "+91 8796925778",
@@ -48,17 +48,17 @@ export const episodes: Episode[] = [
 export const thumbFor = (e: Episode) => (e.youtubeId ? `https://i.ytimg.com/vi/${e.youtubeId}/hqdefault.jpg` : e.thumb);
 
 export const reels = [
-  { title: "₹12,000 mahine ki salary… aur Police Station mein ₹500 ki demand!", url: "https://www.instagram.com/reel/Df7AAd1kVCo/", thumb: reel1.url },
-  { title: "Tiger vs Leopard vs Elephant vs Sloth Bear — kise sabse zyada dar lagega?", url: "https://www.instagram.com/reel/DfMvLQFAYkK/", thumb: reel2.url },
-  { title: "Company आपकी working conditions अचानक बदल सकती हैं?", url: "https://www.instagram.com/reel/DcbSCzQE2lM/", thumb: reel3.url },
-  { title: "Top 5 best luxury sectors of Noida!", url: "https://www.instagram.com/reel/DbLpFVGDjx-/", thumb: reel4.url },
+  { title: "₹12,000 mahine ki salary… aur Police Station mein ₹500 ki demand!", url: "https://www.instagram.com/reel/Df7AAd1kVCo/", thumb: reel1 },
+  { title: "Tiger vs Leopard vs Elephant vs Sloth Bear — kise sabse zyada dar lagega?", url: "https://www.instagram.com/reel/DfMvLQFAYkK/", thumb: reel2 },
+  { title: "Company आपकी working conditions अचानक बदल सकती हैं?", url: "https://www.instagram.com/reel/DcbSCzQE2lM/", thumb: reel3 },
+  { title: "Top 5 best luxury sectors of Noida!", url: "https://www.instagram.com/reel/DbLpFVGDjx-/", thumb: reel4 },
 ];
 
 export const guests = [
-  { name: "Sachin Bhatt", role: "Traveller", photo: guestSachin.url },
-  { name: "Adv. Virender Verma", role: "Advocate", photo: guestVirender.url },
-  { name: "Rahul Rohatgi", role: "Real Estate Expert", photo: guestRahul.url },
-  { name: "Jitendra Sharma", role: "Founder, Jazz And Sizzle Jewellery", photo: guestJitendra.url },
+  { name: "Sachin Bhatt", role: "Traveller", photo: guestSachin },
+  { name: "Adv. Virender Verma", role: "Advocate", photo: guestVirender },
+  { name: "Rahul Rohatgi", role: "Real Estate Expert", photo: guestRahul },
+  { name: "Jitendra Sharma", role: "Founder, Jazz And Sizzle Jewellery", photo: guestJitendra },
 ];
 
 export const collaborations = ["[Brand 1]", "[Brand 2]", "[Brand 3]", "[Brand 4]", "[Brand 5]", "[Brand 6]"];

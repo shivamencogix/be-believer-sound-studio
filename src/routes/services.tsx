@@ -3,7 +3,7 @@ import { Check, ArrowUpRight } from "lucide-react";
 import { PageHero, CtaBand, whatsappHref } from "@/components/site/Layout";
 import { Reveal } from "@/components/site/Reveal";
 import { services } from "@/content/site";
-import studioFade from "@/assets/studio-fade.jpeg.asset.json";
+import studioFade from "@/assets/studio-fade.jpeg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/services")({
 function Services() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Everything your" accent="story needs." text="From a single interview to a full content engine — produced in our studio or on location." image={studioFade.url} imageClass="opacity-80" />
+      <PageHero eyebrow="Services" title="Everything your" accent="story needs." text="From a single interview to a full content engine — produced in our studio or on location." image={studioFade} imageClass="opacity-80" />
       <section className="px-6 py-24">
         <div className="mx-auto max-w-7xl space-y-20">
           {services.map((s, i) => (
